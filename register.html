@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEXVEST | Create Account</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f6fa;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.register-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(40,16,68,0.10);
+}
+
+.logo {
+    text-align: center;
+    color: #281044;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #9873b9;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777080;
+    margin: 10px 0 25px;
+    font-size: 13px;
+}
+
+h2 {
+    color: #281044;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    color: #351451;
+    font-weight: bold;
+    margin: 13px 0 7px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d8cde2;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 23px;
+    border: none;
+    border-radius: 7px;
+    background: #54247c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.login {
+    text-align: center;
+    margin-top: 22px;
+    color: #777080;
+}
+
+.login a, .back a {
+    color: #54247c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back {
+    text-align: center;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <div class="logo">NEX<span>VEST</span></div>
+
+    <p class="subtitle">
+        Your journey into financial technology starts here.
+    </p>
+
+    <h2>Create Your Account</h2>
+
+<form onsubmit="checkPasswords(event); return false;">
+
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname"
+        placeholder="Enter your full name" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email"
+        placeholder="Enter your email" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone"
+        placeholder="Enter your phone number" required>
+
+        <label for="password">Create Password</label>
+        <input type="password" id="password"
+        placeholder="Create a password" minlength="8" required>
+
+        <label for="confirm">Confirm Password</label>
+        <input type="password" id="confirm"
+        placeholder="Confirm your password" required>
+
+<button type="submit">Create Account</button>
+
+    </form>
+
+    <p class="login">
+        Already have an account?
+        <a href="login.html">Login</a>
+    </p>
+
+    <p class="back">
+        <a href="index.html">← Back to Homepage</a>
+    </p>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+try {
+    window.supabaseClient = window.supabase.createClient(
+        "https://rbtpacdvfidloueoaixg.supabase.co",
+        "sb_publishable_RGRub0bAJr-Ym-aa3bPj-w_cAT6vlE8"
+    );
+} catch (error) {
+    alert("Connection error: " + error.message);
+}
+
+async function checkPasswords(event) {
+    event.preventDefault();
+
+    const fullname = document.getElementById("fullname").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirm").value;
+
+    if (password !== confirm) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    if (!window.supabaseClient) {
+        alert("Supabase connection is unavailable.");
+        return;
+    }
+
+    const { data, error } =
+        await window.supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                data: {
+                    full_name: fullname,
+                    phone: phone
+                }
+            }
+        });
+
+    if (error) {
+        alert("Registration failed: " + error.message);
+        return;
+    }
+
+    alert("Account created! Please check your email to confirm your account.");
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+try {
+    window.supabaseClient = window.supabase.createClient(
+        "https://rbtpacdvfidloueoaixg.supabase.co",
+        "sb_publishable_RGRub0bAJr-Ym-aa3bPj-w_cAT6vlE8"
+    );
+  alert("NEXVEST connection: " + typeof window.supabaseClient);
+} catch (error) {
+    alert("Connection error: " + error.message);
+}
+</script>
+
+</body>
+</html>

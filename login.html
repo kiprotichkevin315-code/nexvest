@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXVEST | Login</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f6fa;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 35px 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(40,16,68,0.10);
+}
+
+.logo {
+    text-align: center;
+    color: #281044;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #9873b9;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777080;
+    margin: 12px 0 30px;
+}
+
+h2 {
+    color: #281044;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #351451;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d8cde2;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 7px;
+    background: #54247c;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    margin-top: 15px;
+    color: #54247c;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.register {
+    text-align: center;
+    margin-top: 25px;
+    color: #777080;
+}
+
+.register a, .back a {
+    color: #54247c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back {
+    text-align: center;
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="logo">NEX<span>VEST</span></div>
+
+    <p class="subtitle">
+        Connecting Capital With Tomorrow's Innovations.
+    </p>
+
+    <h2>Welcome Back</h2>
+
+    <form action="dashboard.html">
+        <label for="email">Email Address</label>
+        <input type="email" id="email"
+        placeholder="Enter your email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password"
+        placeholder="Enter your password" required>
+
+        <a href="#" class="forgot">Forgot Password?</a>
+
+        <button type="submit">Login</button>
+    </>
+
+    <p class="register">
+        Don't have an account?
+        <a href="register.html">Create Account</a>
+    </p>
+
+    <p class="back">
+        <a href="index.html">← Back to Homepage</a>
+    </p>
+
+</div>
+
+</body>
+</html>
